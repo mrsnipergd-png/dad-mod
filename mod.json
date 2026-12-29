@@ -1,5 +1,5 @@
 {
-  "geode": "v5.10.1",
+  "geode": "$GEODE_VERSION",
   "gd": {
     "win": "2.209"
   },
@@ -7,6 +7,6 @@
   "name": "DadMode",
   "version": "v1.0.0",
   "developer": "MrSniper",
-  "description": "A random dad-style message appears whenever you die.",
+  "description": "A random dad-style message appears once per attempt when you die.",
   "repository": "https://github.com/mrsnipergd-png/dad-mod"
 }
