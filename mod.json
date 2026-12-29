@@ -8,5 +8,17 @@
   "version": "v1.0.0",
   "developer": "MrSniper",
   "description": "A random dad-style message appears once per attempt when you die.",
-  "repository": "https://github.com/mrsnipergd-png/dad-mod"
+  "repository": "https://github.com/mrsnipergd-png/dad-mod",
+  "settings": {
+    "language": {
+      "type": "string",
+      "name": "Message language",
+      "description": "Choose French or English death roasts.",
+      "default": "fr",
+      "one-of": [
+        "fr",
+        "en"
+      ]
+    }
+  }
 }
