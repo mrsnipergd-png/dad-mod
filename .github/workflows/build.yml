@@ -1,4 +1,4 @@
-name: DadMode checkout test
+name: Build DadMode
 
 on:
   push:
@@ -7,10 +7,22 @@ on:
   workflow_dispatch:
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
+  build:
+    name: Build DadMode for Windows
+    runs-on: windows-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
-      - name: Confirm checkout completed
-        run: echo "Checkout works"
+
+      - name: Build Geode mod
+        id: build
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          sdk: latest
+          target: Win64
+
+      - name: Upload compiled Geode package
+        uses: actions/upload-artifact@v7
+        with:
+          name: DadMode-Windows
+          path: ${{ steps.build.outputs.build-output }}
