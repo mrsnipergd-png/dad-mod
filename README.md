@@ -7,6 +7,4 @@ A Geometry Dash mod for Geode. Each time the main player dies, DadMode displays 
 - Geode SDK version declared in `mod.json`
 
 ## Build
-After installing the matching Geode SDK and CLI, run `geode build` from the project directory.
-
-The repository currently contains source code only. A compiled `.geode` package has not been produced yet.
+The GitHub Actions workflow builds the Windows package automatically on each push. After a successful run, download the `DadMode-Windows` artifact from the Actions run.
