@@ -1,0 +1,12 @@
+{
+  "geode": "v5.10.1",
+  "gd": {
+    "win": "2.209"
+  },
+  "id": "mrsniper.dadmode",
+  "name": "DadMode",
+  "version": "v1.0.0",
+  "developer": "MrSniper",
+  "description": "A random dad-style message appears whenever you die.",
+  "repository": "https://github.com/mrsnipergd-png/dad-mod"
+}
