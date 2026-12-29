@@ -58,7 +58,7 @@ namespace {
     public:
         static MrSniperPopup* create() {
             auto ret = new MrSniperPopup();
-            if (ret->init(300.f, 205.f, "geodeિ")) {
+            if (ret->init(300.f, 205.f)) {
                 ret->autorelease();
                 return ret;
             }
@@ -67,7 +67,7 @@ namespace {
         }
 
         bool setup() override {
-            this->setTitle("MrSniper UI", "bigFont.fnt", 0.8f);
+            this->setTitle("MrSniper UI");
 
             auto* subtitle = CCLabelBMFont::create("GEOMETRY DASH  /  CONTROL PANEL", "goldFont.fnt");
             subtitle->setScale(0.38f);
@@ -129,14 +129,16 @@ namespace {
 }
 
 class $modify(MrSniperMenuLayer, MenuLayer) {
+    void onOpenMrSniperUI(CCObject*) {
+        MrSniperPopup::create()->show();
+    }
+
     bool init() {
         if (!MenuLayer::init()) return false;
 
         auto* label = CCLabelBMFont::create("UI", "bigFont.fnt");
         label->setScale(0.55f);
-        auto* button = CCMenuItemLabel::create(label, [](CCObject*) {
-            MrSniperPopup::create()->show();
-        });
+        auto* button = CCMenuItemLabel::create(label, this, menu_selector(MrSniperMenuLayer::onOpenMrSniperUI));
 
         auto* menu = CCMenu::createWithItem(button);
         menu->setPosition({34.f, 32.f});
