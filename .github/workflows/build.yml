@@ -1,14 +1,14 @@
-name: Build DadMode (Windows)
+name: Build DadMode
 
 on:
   push:
     branches:
-      - main
+      - "**"
   workflow_dispatch:
 
 jobs:
   build:
-    name: Build for Windows
+    name: Build DadMode for Windows
     runs-on: windows-latest
     steps:
       - name: Checkout repository
@@ -21,7 +21,7 @@ jobs:
           sdk: latest
           target: Win64
 
-      - name: Upload .geode package
+      - name: Upload compiled Geode package
         uses: actions/upload-artifact@v4
         with:
           name: DadMode-Windows
