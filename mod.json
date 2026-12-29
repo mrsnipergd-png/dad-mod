@@ -1,24 +1,10 @@
 {
   "geode": "6.2.0",
-  "gd": {
-    "win": "2.2091"
-  },
-  "id": "mrsniper.dadmode",
-  "name": "DadMode",
+  "gd": { "win": "2.2091" },
+  "id": "mrsniper.mrsniperui",
+  "name": "MrSniper UI",
   "version": "v1.0.0",
   "developer": "MrSniper",
-  "description": "A random dad-style message appears once per attempt when you die.",
-  "repository": "https://github.com/mrsnipergd-png/dad-mod",
-  "settings": {
-    "language": {
-      "type": "string",
-      "name": "Message language",
-      "description": "Choose French or English death roasts.",
-      "default": "fr",
-      "one-of": [
-        "fr",
-        "en"
-      ]
-    }
-  }
+  "description": "A customizable in-game utility menu for Geometry Dash.",
+  "repository": "https://github.com/mrsnipergd-png/dad-mod/tree/mr-sniper-ui"
 }
