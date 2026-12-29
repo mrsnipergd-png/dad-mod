@@ -1,4 +1,4 @@
-name: Build DadMode
+name: Build DadMode (Windows)
 
 on:
   push:
