@@ -1,6 +1,5 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/PlayLayer.hpp>
-#include <Geode/modify/GameOverLayer.hpp>
 
 #include <array>
 #include <random>
@@ -10,7 +9,6 @@ using namespace geode::prelude;
 
 namespace {
     bool s_messageShownThisAttempt = false;
-    std::string s_pendingMessage;
 
     constexpr std::array<char const*, 100> s_messages = {
         "T'as essaye de ne pas mourir ?",
@@ -133,13 +131,21 @@ class $modify(DadModePlayLayer, PlayLayer) {
 
         if (shouldSetMessage) {
             s_messageShownThisAttempt = true;
-            s_pendingMessage = randomMessage();
+
+            auto winSize = CCDirector::sharedDirector()->getWinSize();
+            auto label = CCLabelBMFont::create(randomMessage(), "bigFont.fnt");
+
+            if (label) {
+                label->setAnchorPoint({ 0.5f, 0.5f });
+                label->setScale(0.45f);
+                label->setPosition({ winSize.width / 2.f, winSize.height * 0.68f });
+                this->addChild(label, 1000);
+            }
         }
     }
 
     void resetLevel() {
         s_messageShownThisAttempt = false;
-        s_pendingMessage.clear();
         PlayLayer::resetLevel();
     }
 
@@ -150,26 +156,3 @@ class $modify(DadModePlayLayer, PlayLayer) {
     }
 };
 
-class $modify(DadModeGameOverLayer, GameOverLayer) {
-    bool init() {
-        if (!GameOverLayer::init())
-            return false;
-
-        if (!s_pendingMessage.empty()) {
-            auto winSize = CCDirector::sharedDirector()->getWinSize();
-            auto label = CCLabelBMFont::create(s_pendingMessage.c_str(), "bigFont.fnt");
-
-            if (label) {
-                label->setAnchorPoint({ 0.5f, 0.5f });
-                label->setScale(0.45f);
-                label->setPosition({ winSize.width / 2.f, winSize.height * 0.68f });
-                label->setZOrder(1000);
-                this->addChild(label);
-            }
-
-            s_pendingMessage.clear();
-        }
-
-        return true;
-    }
-};
