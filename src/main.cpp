@@ -151,7 +151,6 @@ class $modify(DadModePlayLayer, PlayLayer) {
 
     void onQuit() {
         s_messageShownThisAttempt = false;
-        s_pendingMessage.clear();
         PlayLayer::onQuit();
     }
 };
